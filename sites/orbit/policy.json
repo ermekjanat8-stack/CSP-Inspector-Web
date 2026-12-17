@@ -1,0 +1,1 @@
+{"id":"orbit","policy":"default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src 'self'; img-src 'self'"}
