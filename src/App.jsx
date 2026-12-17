@@ -611,7 +611,7 @@ export default function App() {
 <h2 className="workspace-title">Проверка и настройка политики</h2>
 <p className="intro">Проверка учебных сайтов, аудит директив и конструктор политики безопасности.</p>
 <p>
-<a className="button" href="/csp-lab/">Учебные атаки: сравнить слабую и строгую CSP</a>
+<a className="button" href="./csp-lab/">Учебные атаки: сравнить слабую и строгую CSP</a>
 </p>
       <nav className="tabs" aria-label="Инструменты">
           {[
