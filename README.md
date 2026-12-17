@@ -2,7 +2,18 @@
 
 Трек 2, тема 6. Конструктор Content Security Policy. Эта копия создана с помощью ИИ для практики. По правилам экзамена её нельзя выдавать за самостоятельную работу. Командная сдача не выполнялась.
 
-[Открыть на Firebase Hosting](https://csp-inspector-ermek-20261204.web.app/) · [Сравнить сайты](https://csp-inspector-ermek-20261204.web.app/#/site)
+[Открыть на Firebase Hosting](https://csp-inspector-ermek-20261204.web.app/) · [Сравнить сайты](https://csp-inspector-ermek-20261204.web.app/#/site) · [Открыть на GitHub Pages](https://ermekjanat8-stack.github.io/CSP-Inspector-Web/)
+
+## Материалы для занятия
+
+[Показ за пять минут](defense/demo.md) · [Проверка в DevTools](defense/devtools.md) · [Вопросы и ответы](defense/questions.md)
+
+В учебном примере изменения с помощью ИИ распределены между двумя аккаунтами. Эти роли описывают содержимое веток и не подтверждают самостоятельную работу участников.
+
+| Аккаунт | Направление | Изменения |
+| --- | --- | --- |
+| ermekjanat8-stack | Интерфейс и публикация | [Мобильная вёрстка и задания](https://github.com/ermekjanat8-stack/CSP-Inspector-Web/pull/1), [сборка GitHub Pages и тесты](https://github.com/ermekjanat8-stack/CSP-Inspector-Web/pull/3) |
+| 8bt9mwhhpn-commits | Лаборатория и разбор | [Изоляция iframe и упражнения](https://github.com/ermekjanat8-stack/CSP-Inspector-Web/pull/2), материалы в папке defense |
 
 ## Запуск
 
@@ -45,6 +56,6 @@ npm.cmd start
 
 ## Два учебных сайта
 
-В разделе «CSP сайта» нажмите «Проверить оба». Кнопка «Показать отчёт» переключает результаты. В Network видны два запроса HEAD к текущему хостингу. Заголовки для клуба «Орбита 17» и парка «Хвойный мыс» задаются в public/_headers. После изменений перезапустите npm start. Приложение читает CSP без выполнения кода проверяемых страниц. Ручная вставка заголовков доступна под карточками.
+В разделе «CSP сайта» нажмите «Проверить оба». Кнопка «Показать отчёт» переключает результаты. На Firebase и в локальном preview в Network видны два запроса HEAD. На GitHub Pages приложение читает JSON со снимком политик из firebase.json. В ветке codex/pages-support его создаёт npm run build:pages. Заголовки для клуба «Орбита 17» и парка «Хвойный мыс» задаются в public/_headers для локального preview и в firebase.json для Firebase. После изменений перезапустите npm start. Приложение читает CSP без выполнения кода проверяемых страниц. Ручная вставка заголовков доступна под карточками.
 
 
