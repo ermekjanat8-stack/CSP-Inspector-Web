@@ -7,6 +7,31 @@
   }[location.hostname]
   if (!hosting) return
 
+  function visitorId() {
+    const key = 'csp-inspector.visitor.v1'
+    const fresh = crypto.randomUUID()
+    try {
+      const saved = localStorage.getItem(key)
+      if (/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(saved)) return saved
+      localStorage.setItem(key, fresh)
+    } catch {
+      // Storage blocked: reuse the ID only while this document is open.
+    }
+    return fresh
+  }
+
+  function deviceType() {
+    const ua = navigator.userAgent || ''
+    if (/iPad|Tablet|Kindle|Silk\//i.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+        (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet'
+    if (/Mobile|iPhone|iPod/i.test(ua) || navigator.userAgentData?.mobile) return 'phone'
+    if (/Windows|Macintosh|Linux|CrOS/i.test(ua)) return 'computer'
+    return 'unknown'
+  }
+
+  const userId = visitorId()
+  const device = deviceType()
   const root = 'projects/csp-inspector-ermek-20261204/databases/(default)/documents'
   const endpoint = 'https://firestore.googleapis.com/v1/' + root + ':commit'
   async function record(page) {
@@ -14,7 +39,10 @@
       const write = {
         update: {
           name: root + '/visits/' + crypto.randomUUID(),
-          fields: {page:{stringValue:page}, hosting:{stringValue:hosting}}
+          fields: {
+            page:{stringValue:page}, hosting:{stringValue:hosting},
+            userId:{stringValue:userId}, device:{stringValue:device}
+          }
         },
         updateTransforms: [{fieldPath:'visitedAt',setToServerValue:'REQUEST_TIME'}],
         currentDocument: {exists:false}
