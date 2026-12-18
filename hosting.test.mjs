@@ -18,3 +18,18 @@ test('demo policies agree on Firebase, Netlify and local preview', async () => {
     else assert.ok(issues.some(f=>f.level==='high'))
   }
 })
+
+import {checkDemoHash} from './src/demo-hash.js'
+for (const id of ['orbit','pine']) {
+  test(id + ' authorizes the exact script but rejects a changed byte', async () => {
+    const html = await readFile('public/sites/'+id+'/index.html','utf8')
+    const config = JSON.parse(await readFile('firebase.json','utf8'))
+    const policy = config.hosting.headers.find(r=>r.source==='/sites/'+id+'/**')
+      .headers.find(h=>h.key==='Content-Security-Policy').value
+    const proof = await checkDemoHash(html,policy)
+    assert.ok(proof.matches)
+    assert.ok(html.includes('<code>'+proof.hash+'</code>'))
+    assert.ok(!policy.includes("'unsafe-inline'"))
+    assert.equal((await checkDemoHash(html.replace('</script>', ' </script>'),policy)).matches,false)
+  })
+}

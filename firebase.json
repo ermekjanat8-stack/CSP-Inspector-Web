@@ -60,7 +60,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src 'self'; img-src 'self'"
+            "value": "default-src *; script-src * 'unsafe-eval' 'sha256-xL6IfQThSNJdVlRTh/ro57OYShe4zTkeaDOzAQ0JdYM='; style-src 'self'; img-src 'self'"
           }
         ]
       },
@@ -69,7 +69,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+            "value": "default-src 'none'; script-src 'self' 'sha256-/TWpuEXlXKIXYR1N9ZRJH4nABHXHKAC6CCW8frujp18='; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
           }
         ]
       }

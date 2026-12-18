@@ -16,3 +16,4 @@
 .manual summary{cursor:pointer;font-weight:650}
 .summary p{overflow-wrap:anywhere}
 @media(max-width:730px){.sitegrid{grid-template-columns:1fr}.panel.demos{padding:16px}.siteinfo{padding:14px}}
+.script-proof code{display:block;font-size:13px;overflow-wrap:anywhere;font-weight:400;margin-top:6px;user-select:all}
