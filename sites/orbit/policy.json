@@ -1,1 +1,1 @@
-{"id":"orbit","policy":"default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src 'self'; img-src 'self'"}
+{"id":"orbit","policy":"default-src *; script-src * 'unsafe-eval' 'sha256-xL6IfQThSNJdVlRTh/ro57OYShe4zTkeaDOzAQ0JdYM='; style-src 'self'; img-src 'self'"}

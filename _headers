@@ -4,6 +4,6 @@
   Content-Security-Policy: frame-ancestors 'none'
 
 /sites/orbit/*
-  Content-Security-Policy: default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src 'self'; img-src 'self'
+  Content-Security-Policy: default-src *; script-src * 'unsafe-eval' 'sha256-xL6IfQThSNJdVlRTh/ro57OYShe4zTkeaDOzAQ0JdYM='; style-src 'self'; img-src 'self'
 /sites/pine/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-/TWpuEXlXKIXYR1N9ZRJH4nABHXHKAC6CCW8frujp18='; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
