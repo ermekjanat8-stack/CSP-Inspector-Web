@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src *; script-src * 'unsafe-eval' 'sha256-xL6IfQThSNJdVlRTh/ro57OYShe4zTkeaDOzAQ0JdYM='; style-src 'self'; img-src 'self'"><title>Орбита 17 · Учебный сайт</title><link rel="stylesheet" href="../site.css"><link rel="icon" href="../../icon.svg"></head><body class="orbit"><main>
 <header><b>Орбита 17</b><a href="../../#/site">← CSP Inspector</a></header>
 <img src="../orbit.svg" alt="">
-<small>Клуб астрономии</small><h1>Ночь у телескопа</h1><p>Вечерние встречи на крыше обсерватории. Выберите объект, чтобы узнать, когда начнётся наблюдение.</p>
+<a href="#lab">Проверить ресурсы ↓</a> · <a href="../../#/site/orbit">HTTP-заголовки ↗</a><br><small>Клуб астрономии</small><h1>Ночь у телескопа</h1><p>Вечерние встречи на крыше обсерватории. Выберите объект, чтобы узнать, когда начнётся наблюдение.</p>
 <details><summary>Луна<span>19:30</span></summary><p>Разглядим кратеры вдоль границы света и тени.</p></details>
 <details><summary>Сатурн<span>21:00</span></summary><p>Увидим кольца планеты в телескоп.</p></details>
 <details><summary>Плеяды<span>22:15</span></summary><p>Найдём звёздное скопление в созвездии Тельца.</p></details>
@@ -12,4 +12,13 @@
 <details><summary>Показать код скрипта</summary><code>document.getElementById("demo-status").textContent = "Расписание наблюдений загружено. Скрипт выполнен."</code></details>
 </section>
 <script id="demo-script">document.getElementById("demo-status").textContent = "Расписание наблюдений загружено. Скрипт выполнен."</script>
+<section class="proof" id="lab">
+<b>Лаборатория ресурсов</b>
+<p>Браузер проверит пять действий по правилам этой страницы. Откройте F12 → Console, чтобы увидеть причины блокировок.</p>
+<button id="run-resources">Запустить проверку</button>
+<dl id="resource-log" aria-live="polite"></dl>
+<p>Здесь нет connect-src. Запрос к своему сайту разрешает запасное правило default-src *. Один пробел меняет SHA-256, поэтому изменённый скрипт лишается разрешения.</p>
+<a href="../../#/site/orbit">Посмотреть HTTP-заголовки и аудит →</a>
+</section>
+<script src="../resources.js"></script>
 <footer>Вымышленный сайт для проверки CSP</footer></main></body></html>
