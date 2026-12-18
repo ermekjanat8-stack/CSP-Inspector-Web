@@ -661,7 +661,7 @@ export default function App() {
           <p role="status">Загрузка профилей…</p>
         )}
       </main>
-      <footer>Учебный проект · React + Vite · В Firestore сохраняются раздел, площадка и время перехода.</footer>
+      <footer>Учебный проект · React + Vite · В Firestore сохраняются случайный ID браузера, тип устройства, раздел, площадка и время перехода. ID хранится в браузере.</footer>
     </HashRouter>
   );
 }

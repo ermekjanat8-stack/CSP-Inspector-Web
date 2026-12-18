@@ -7,7 +7,9 @@ service cloud.firestore {
     match /visits/{id} {
       allow create: if database == '(default)'
         && id.matches('[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}')
-        && request.resource.data.keys().hasOnly(['page', 'hosting', 'visitedAt'])
+        && request.resource.data.keys().hasOnly(['page', 'hosting', 'visitedAt', 'userId', 'device'])
+        && request.resource.data.userId.matches('[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}')
+        && request.resource.data.device in ['phone', 'tablet', 'computer', 'unknown']
         && request.resource.data.visitedAt == request.time
         && request.resource.data.hosting in ['firebase', 'github']
         && request.resource.data.page in [
