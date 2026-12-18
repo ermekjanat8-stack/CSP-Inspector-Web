@@ -4,5 +4,17 @@ service cloud.firestore {
     match /publicProfiles/current {
       allow get: if database == '(default)';
     }
+    match /visits/{id} {
+      allow create: if database == '(default)'
+        && id.matches('[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}')
+        && request.resource.data.keys().hasOnly(['page', 'hosting', 'visitedAt'])
+        && request.resource.data.visitedAt == request.time
+        && request.resource.data.hosting in ['firebase', 'github']
+        && request.resource.data.page in [
+          '/', '/audit', '/site', '/lab', '/site/orbit', '/site/pine',
+          '/sites/orbit/', '/sites/orbit/#lab', '/sites/pine/', '/sites/pine/#lab',
+          '/csp-lab/', 'mdn-csp'
+        ];
+    }
   }
 }

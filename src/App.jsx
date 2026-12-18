@@ -8,6 +8,7 @@ import { browserAudit } from "./browser-audit.js";
 import { directiveHelp, sourceHelp } from "./csp-help.js";
 import {
   HashRouter,
+  useLocation,
   Routes,
   Route,
   NavLink,
@@ -545,6 +546,17 @@ function showTools() {
   requestAnimationFrame(() => document.getElementById('workspace')?.scrollIntoView())
 }
 
+function VisitTracker() {
+  const location = useLocation()
+  const last = useRef(null)
+  useEffect(() => {
+    if (last.current === location) return
+    last.current = location
+    window.dispatchEvent(new CustomEvent('csp-route', {detail:location.pathname}))
+  }, [location])
+  return null
+}
+
 export default function App() {
   useEffect(() => {
     if (window.location.hash.startsWith("#/")) showTools()
@@ -585,6 +597,7 @@ export default function App() {
   }, [retry]);
   return (
     <HashRouter>
+      <VisitTracker />
       <header>
         <a className="brand" href="./">CSP Inspector</a>
         <span>Конструктор · Аудит · ML</span>
@@ -648,7 +661,7 @@ export default function App() {
           <p role="status">Загрузка профилей…</p>
         )}
       </main>
-      <footer>Учебный проект · React + Vite</footer>
+      <footer>Учебный проект · React + Vite · В Firestore сохраняются раздел, площадка и время перехода.</footer>
     </HashRouter>
   );
 }
