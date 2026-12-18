@@ -1,4 +1,5 @@
 import BlackHoleHeroSection from "./components/ui/blackhole-hero-section.tsx";
+import {SiteDetail} from './DemoSites.jsx';
 import {SiteHeaders} from './SiteHeaders.jsx';
 import React, { useState, useEffect, useRef } from "react";
 import { names, serialize, explain } from "../builder.mjs";
@@ -532,6 +533,7 @@ function Workspace({ profiles }) {
           </>
         }
       />
+      <Route path="/site/:id" element={<SiteDetail Results={AuditResults} />} />
       <Route path="/site" element={<SiteHeaders Results={AuditResults} />} />
       <Route path="/lab" element={<Lab />} />
       <Route path="*" element={<Navigate replace to="/" />} />

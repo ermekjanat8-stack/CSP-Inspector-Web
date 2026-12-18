@@ -3,3 +3,12 @@
 .proof code{display:block;overflow-wrap:anywhere;color:var(--ink);user-select:all}
 .proof details{margin-top:14px}
 .proof summary{padding:10px 0}
+#lab{scroll-margin-top:16px}
+#lab button{border:0;border-radius:9px;background:var(--ink);color:#10152d;font:inherit;font-weight:650;padding:10px 15px;cursor:pointer}
+.pine #lab button{color:white}
+#lab a{display:inline-block;padding:12px 0;font-weight:600}
+#resource-log{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+#resource-log dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+#resource-log dd[data-blocked]{color:#ffbd91}
+.pine #resource-log dd[data-blocked]{color:#923a15}
+@media(max-width:550px){#resource-log{display:block}#resource-log dd{margin-bottom:12px}}
