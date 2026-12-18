@@ -1,4 +1,5 @@
 import BlackHoleHeroSection from "./components/ui/blackhole-hero-section.tsx";
+import {loadProfiles} from './profiles.js';
 import {SiteDetail} from './DemoSites.jsx';
 import {SiteHeaders} from './SiteHeaders.jsx';
 import React, { useState, useEffect, useRef } from "react";
@@ -548,17 +549,14 @@ export default function App() {
   useEffect(() => {
     if (window.location.hash.startsWith("#/")) showTools()
   }, [])
+  const [profileSource,setProfileSource] = useState("");
   const [profiles, setProfiles] = useState(null),
     [error, setError] = useState(""),
     [retry, setRetry] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("./profiles.json", { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw Error("HTTP " + response.status);
-        return response.json();
-      })
-      .then((data) => {
+    loadProfiles(controller.signal)
+      .then(({data,source}) => {
         if (
           !Array.isArray(data) ||
           new Set(data.map((p) => p.id)).size !== data.length ||
@@ -578,7 +576,7 @@ export default function App() {
           )
         )
           throw Error("Неверный формат профилей");
-        if (!controller.signal.aborted) setProfiles(data);
+        if (!controller.signal.aborted) { setProfileSource(source); setProfiles(data); }
       })
       .catch((e) => {
         if (!controller.signal.aborted) setError(e.message);
@@ -642,7 +640,10 @@ export default function App() {
             </button>
           </section>
         ) : profiles ? (
-          <Workspace profiles={profiles} />
+          <>
+            <p className="profile-source">Источник профилей — {profileSource}</p>
+            <Workspace profiles={profiles} />
+          </>
         ) : (
           <p role="status">Загрузка профилей…</p>
         )}
